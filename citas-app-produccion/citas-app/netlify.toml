@@ -1,0 +1,17 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# La ruta /api/estado la sirve netlify/functions/estado.js directamente
+# (usa `export const config = { path: "/api/estado" }`), así que solo
+# necesitamos el fallback de SPA para todo lo demás.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+external_node_modules = ["mongodb"]
